@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hridoy UI - Headers</title>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-base-200 p-6 space-y-12">
+
+<button id="theme-toggle" class="btn btn-circle btn-sm">
+  🌙
+</button>
+
+<script>
+  const btn = document.getElementById('theme-toggle');
+  const html = document.documentElement;
+
+  btn.addEventListener('click', () => {
+    if (html.getAttribute('data-theme') === 'dark') {
+      html.setAttribute('data-theme', 'light');
+      btn.textContent = '🌙';
+    } else {
+      html.setAttribute('data-theme', 'dark');
+      btn.textContent = '☀️';
+    }
+  });
+
+  // Init default theme
+  if (!html.getAttribute('data-theme')) {
+    html.setAttribute('data-theme', 'light');
+  }
+</script>
+
+  <!-- Header 1: Simple Navbar + Mobile Sidebar -->
+  <div>
+    <input type="checkbox" id="drawer-toggle-1" class="drawer-toggle" />
+    <div class="drawer drawer-mobile">
+      <div class="drawer-content">
+        <header class="navbar bg-base-100 shadow rounded-lg">
+          <div class="flex-none lg:hidden">
+            <label for="drawer-toggle-1" class="btn btn-square btn-ghost">
+              <svg xmlns="http://www.w3.org/2000/svg" class="inline-block w-6 h-6 stroke-current" fill="none" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+              </svg>
+            </label>
+          </div>
+          <div class="flex-1">
+            <a class="btn btn-ghost normal-case text-xl font-bold">Hridoy UI</a>
+          </div>
+          <div class="flex-none hidden lg:flex">
+            <ul class="menu menu-horizontal px-1">
+              <li><a>Home</a></li>
+              <li><a>About</a></li>
+              <li><a>Services</a></li>
+              <li><a>Contact</a></li>
+            </ul>
+          </div>
+        </header>
+        <main class="p-4">
+          <!-- Page content here -->
+        </main>
+      </div> 
+      <div class="drawer-side">
+        <label for="drawer-toggle-1" class="drawer-overlay"></label> 
+        <ul class="menu p-4 w-64 bg-base-100 text-base-content">
+          <li><a>Home</a></li>
+          <li><a>About</a></li>
+          <li><a>Services</a></li>
+          <li><a>Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header 2: Navbar + Search + Mobile Sidebar -->
+  <div>
+    <input type="checkbox" id="drawer-toggle-2" class="drawer-toggle" />
+    <div class="drawer drawer-mobile">
+      <div class="drawer-content">
+        <header class="navbar bg-base-100 shadow rounded-lg">
+          <div class="flex-none lg:hidden">
+            <label for="drawer-toggle-2" class="btn btn-square btn-ghost">
+              <svg xmlns="http://www.w3.org/2000/svg" class="inline-block w-6 h-6 stroke-current" fill="none" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+              </svg>
+            </label>
+          </div>
+          <div class="flex-1">
+            <a class="btn btn-ghost normal-case text-xl font-bold">Hridoy UI</a>
+          </div>
+          <div class="flex-none gap-2">
+            <div class="form-control hidden md:block">
+              <input type="text" placeholder="Search" class="input input-bordered w-24 md:w-auto" />
+            </div>
+            <button class="btn btn-primary">Login</button>
+          </div>
+        </header>
+        <main class="p-4">
+          <!-- Page content here -->
+        </main>
+      </div>
+      <div class="drawer-side">
+        <label for="drawer-toggle-2" class="drawer-overlay"></label>
+        <ul class="menu p-4 w-64 bg-base-100 text-base-content">
+          <li><a>Home</a></li>
+          <li><a>About</a></li>
+          <li><a>Services</a></li>
+          <li><a>Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header 3: Dropdown Navbar -->
+  <header class="navbar bg-base-100 shadow rounded-lg">
+    <div class="navbar-start">
+      <div class="dropdown">
+        <label tabindex="0" class="btn btn-ghost lg:hidden">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </label>
+        <ul tabindex="0" class="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-52">
+          <li><a>Home</a></li>
+          <li><a>About</a></li>
+          <li><a>Blog</a></li>
+          <li><a>Contact</a></li>
+        </ul>
+      </div>
+      <a class="btn btn-ghost normal-case text-xl font-bold">Hridoy UI</a>
+    </div>
+    <div class="navbar-center hidden lg:flex">
+      <ul class="menu menu-horizontal px-1">
+        <li><a>Home</a></li>
+        <li><a>About</a></li>
+        <li><a>Blog</a></li>
+        <li><a>Contact</a></li>
+      </ul>
+    </div>
+    <div class="navbar-end">
+      <button class="btn btn-secondary">Sign Up</button>
+    </div>
+  </header>
+
+  <!-- Header 4: Modern Centered Logo Navbar -->
+  <header class="navbar bg-base-100 shadow rounded-lg">
+    <div class="flex-1 hidden lg:flex justify-start">
+      <ul class="menu menu-horizontal px-1">
+        <li><a>Home</a></li>
+        <li><a>About</a></li>
+      </ul>
+    </div>
+    <div class="flex-none mx-auto">
+      <a class="btn btn-ghost normal-case text-2xl font-extrabold">Hridoy UI</a>
+    </div>
+    <div class="flex-1 hidden lg:flex justify-end">
+      <ul class="menu menu-horizontal px-1">
+        <li><a>Blog</a></li>
+        <li><a>Contact</a></li>
+      </ul>
+    </div>
+    <div class="flex-none lg:hidden">
+      <button class="btn btn-square btn-ghost">
+        <svg xmlns="http://www.w3.org/2000/svg" class="inline-block w-6 h-6 stroke-current" fill="none" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+</body>
+</html>

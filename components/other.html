@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Responsive Navbar + Hero</title>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome CDN for arrow icon -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body class="bg-base-200">
+
+    <!-- Dark Theke Light Theme-->
+<button id="theme-toggle" class="btn btn-circle btn-sm">
+  🌙
+</button>
+
+<script>
+  const btn = document.getElementById('theme-toggle');
+  const html = document.documentElement;
+
+  btn.addEventListener('click', () => {
+    if (html.getAttribute('data-theme') === 'dark') {
+      html.setAttribute('data-theme', 'light');
+      btn.textContent = '🌙';
+    } else {
+      html.setAttribute('data-theme', 'dark');
+      btn.textContent = '☀️';
+    }
+  });
+
+  // Init default theme
+  if (!html.getAttribute('data-theme')) {
+    html.setAttribute('data-theme', 'light');
+  }
+</script>
+
+
+  <!-- Navbar -->
+  <header class="md:container mx-auto">
+    <nav>
+      <div class="navbar bg-base-100 px-4 md:px-8">
+        <div class="navbar-start">
+
+          <!-- Mobile dropdown menu -->
+          <div class="dropdown">
+            <label tabindex="0" class="btn btn-ghost lg:hidden text-[#93e13a] font-bold p-1">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" />
+              </svg>
+            </label>
+            <ul tabindex="0" class="menu menu-sm dropdown-content mt-3 p-2 shadow bg-base-100 rounded-box w-52 z-50">
+              <li><a>Home</a></li>
+              <li><a>Service</a></li>
+              <li><a>Portfolio</a></li>
+              <li><a>Blogs</a></li>
+              <li><a>Contact Us</a></li>
+            </ul>
+          </div>
+
+          <!-- Logo -->
+          <a class="text-3xl font-bold text-[#93e13a] ml-2">Rinterio</a>
+        </div>
+
+        <!-- Menu for large screens -->
+        <div class="navbar-center hidden lg:flex">
+          <ul class="menu menu-horizontal px-1 gap-5 font-bold text-gray-800">
+            <li class="hover:text-[#93e13a] transition duration-300"><a href="#">Home</a></li>
+            <li class="hover:text-[#93e13a] transition duration-300"><a href="#">Service</a></li>
+            <li class="hover:text-[#93e13a] transition duration-300"><a href="#">Portfolio</a></li>
+            <li class="hover:text-[#93e13a] transition duration-300"><a href="#">Blogs</a></li>
+            <li class="hover:text-[#93e13a] transition duration-300"><a href="#">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Navbar end buttons -->
+        <div class="navbar-end gap-3 hidden md:flex">
+          <button class="btn btn-ghost btn-circle hover:bg-white" aria-label="Search">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </button>
+
+          <button class="btn btn-ghost btn-circle hover:bg-white" aria-label="Notifications">
+            <div class="indicator">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+              </svg>
+            </div>
+          </button>
+
+          <button class="text-gray-800 font-bold px-4 py-2 rounded-full hover:bg-[#93e13a] bg-[#ABEF5F] hover:text-white transition duration-300">
+            Book Consult <i class="fa-solid fa-arrow-right -rotate-45 text-xl ml-2"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="flex justify-center items-center px-4 py-12">
+    <div class="text-center max-w-5xl">
+      <!-- Banner Image -->
+      <div class="mb-6">
+        <img src="https://placehold.co/600x400/png?text=Barn+House+Banner" alt="Barn House Banner" class="w-4/6 mx-auto rounded-lg shadow-lg" />
+      </div>
+
+      <!-- Heading -->
+      <h1 class="text-4xl md:text-6xl font-bold text-gray-800 mb-4">
+        A barn house of this design has a striking appearance
+      </h1>
+
+      <!-- Paragraph -->
+      <p class="text-lg text-gray-600 mb-8 max-w-3xl mx-auto">
+        The barn house captivates with its blend of rustic charm and modern sophistication, featuring weathered wood, sleek metal accents, and large windows that flood the space with natural light.
+      </p>
+
+      <!-- Button -->
+      <button class="text-gray-800 font-semibold px-6 py-3 rounded-full bg-[#ABEF5F] hover:bg-[#93e13a] hover:text-white transition duration-300">
+        Book Consult <i class="fa-solid fa-arrow-right -rotate-45 text-xl ml-2"></i>
+      </button>
+    </div>
+  </section>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hridoy UI - Forms</title>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-base-200 p-6 space-y-20">
+
+<button id="theme-toggle" class="btn btn-circle btn-sm">
+  🌙
+</button>
+
+<script>
+  const btn = document.getElementById('theme-toggle');
+  const html = document.documentElement;
+
+  btn.addEventListener('click', () => {
+    if (html.getAttribute('data-theme') === 'dark') {
+      html.setAttribute('data-theme', 'light');
+      btn.textContent = '🌙';
+    } else {
+      html.setAttribute('data-theme', 'dark');
+      btn.textContent = '☀️';
+    }
+  });
+
+  // Init default theme
+  if (!html.getAttribute('data-theme')) {
+    html.setAttribute('data-theme', 'light');
+  }
+</script>
+
+  <!-- Form 1: Simple Contact Form -->
+  <section class="max-w-3xl mx-auto bg-base-100 p-8 rounded-lg shadow-lg">
+    <h2 class="text-3xl font-bold mb-6 text-center">Contact Us</h2>
+    <form class="space-y-6">
+      <div>
+        <label for="name" class="block mb-2 font-semibold">Name</label>
+        <input id="name" type="text" placeholder="Your name" class="input input-bordered w-full" required />
+      </div>
+      <div>
+        <label for="email" class="block mb-2 font-semibold">Email</label>
+        <input id="email" type="email" placeholder="your.email@example.com" class="input input-bordered w-full" required />
+      </div>
+      <div>
+        <label for="message" class="block mb-2 font-semibold">Message</label>
+        <textarea id="message" rows="4" placeholder="Your message..." class="textarea textarea-bordered w-full" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary w-full">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Form 2: Login / Signup Form -->
+  <section class="max-w-md mx-auto bg-base-100 p-8 rounded-lg shadow-lg">
+    <h2 class="text-3xl font-bold mb-6 text-center">Login / Signup</h2>
+    <form class="space-y-6">
+      <div>
+        <label for="email2" class="block mb-2 font-semibold">Email</label>
+        <input id="email2" type="email" placeholder="your.email@example.com" class="input input-bordered w-full" required />
+      </div>
+      <div>
+        <label for="password" class="block mb-2 font-semibold">Password</label>
+        <input id="password" type="password" placeholder="Password" class="input input-bordered w-full" required />
+      </div>
+      <button type="submit" class="btn btn-secondary w-full">Login</button>
+      <p class="text-center mt-4 text-sm">
+        Don't have an account?
+        <a href="#" class="text-primary font-semibold hover:underline">Sign up</a>
+      </p>
+    </form>
+  </section>
+
+  <!-- Form 3: Search Bar Form -->
+  <section class="max-w-3xl mx-auto">
+    <form class="form-control">
+      <div class="input-group">
+        <input type="text" placeholder="Search…" class="input input-bordered w-full" />
+        <button class="btn btn-primary" type="submit">
+          Search
+        </button>
+      </div>
+    </form>
+  </section>
+
+</body>
+</html>

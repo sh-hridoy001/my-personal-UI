@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hridoy UI - Footers</title>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-base-200 p-6 space-y-16">
+
+<button id="theme-toggle" class="btn btn-circle btn-sm">
+  🌙
+</button>
+
+<script>
+  const btn = document.getElementById('theme-toggle');
+  const html = document.documentElement;
+
+  btn.addEventListener('click', () => {
+    if (html.getAttribute('data-theme') === 'dark') {
+      html.setAttribute('data-theme', 'light');
+      btn.textContent = '🌙';
+    } else {
+      html.setAttribute('data-theme', 'dark');
+      btn.textContent = '☀️';
+    }
+  });
+
+  // Init default theme
+  if (!html.getAttribute('data-theme')) {
+    html.setAttribute('data-theme', 'light');
+  }
+</script>
+
+  <!-- Footer 1: Simple Footer -->
+  <footer class="footer p-10 bg-base-100 text-base-content rounded-lg shadow-lg">
+    <div>
+      <span class="footer-title">Company</span>
+      <a class="link link-hover">About us</a>
+      <a class="link link-hover">Careers</a>
+      <a class="link link-hover">Press</a>
+      <a class="link link-hover">Blog</a>
+    </div> 
+    <div>
+      <span class="footer-title">Support</span>
+      <a class="link link-hover">Contact</a>
+      <a class="link link-hover">Help Center</a>
+      <a class="link link-hover">Privacy Policy</a>
+      <a class="link link-hover">Terms of Service</a>
+    </div>
+    <div>
+      <span class="footer-title">Legal</span>
+      <a class="link link-hover">Cookies Policy</a>
+      <a class="link link-hover">Licenses</a>
+      <a class="link link-hover">Terms & Conditions</a>
+    </div>
+  </footer>
+
+  <!-- Footer 2: Footer with Social Links -->
+  <footer class="footer p-10 bg-base-100 text-base-content rounded-lg shadow-lg">
+    <div>
+      <span class="footer-title">Social</span>
+      <div class="grid grid-flow-col gap-4">
+        <a href="#" aria-label="Facebook">
+          <svg xmlns="http://www.w3.org/2000/svg" class="fill-current w-6 h-6" viewBox="0 0 24 24"><path d="M22 12a10 10 0 10-11.5 9.95v-7.05H8v-3h2.5V9.5a3.5 3.5 0 013.5-3.5h2v3h-2a1 1 0 00-1 1v2.45H17l-.5 3h-3v7.05A10 10 0 0022 12z"/></svg>
+        </a>
+        <a href="#" aria-label="Twitter">
+          <svg xmlns="http://www.w3.org/2000/svg" class="fill-current w-6 h-6" viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 01-3.14.86 4.48 4.48 0 001.98-2.47 9.72 9.72 0 01-3.13 1.2 4.52 4.52 0 00-7.72 4.12A12.83 12.83 0 013 4.67 4.52 4.52 0 005.13 9.6a4.48 4.48 0 01-2.05-.57v.06a4.52 4.52 0 003.63 4.42 4.52 4.52 0 01-2.04.07 4.52 4.52 0 004.22 3.14A9 9 0 013 19.54a12.71 12.71 0 006.9 2"/></svg>
+        </a>
+        <a href="#" aria-label="GitHub">
+          <svg xmlns="http://www.w3.org/2000/svg" class="fill-current w-6 h-6" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12a10 10 0 006.84 9.53c.5.1.68-.22.68-.48 0-.24-.01-1.04-.02-1.91-2.78.6-3.37-1.34-3.37-1.34a2.65 2.65 0 00-1.11-1.46c-.91-.62.07-.6.07-.6a2.1 2.1 0 011.53 1.03 2.13 2.13 0 002.9.83 2.13 2.13 0 01.63-1.34c-2.22-.25-4.55-1.11-4.55-4.95a3.88 3.88 0 011.03-2.7 3.6 3.6 0 01.1-2.66s.84-.27 2.75 1.02a9.5 9.5 0 015 0c1.9-1.29 2.74-1.02 2.74-1.02a3.6 3.6 0 01.1 2.66 3.9 3.9 0 011.03 2.7c0 3.85-2.34 4.7-4.57 4.95a2.39 2.39 0 01.68 1.85c0 1.33-.01 2.41-.01 2.74 0 .26.18.58.69.48A10 10 0 0022 12c0-5.52-4.48-10-10-10z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div>
+      <span class="footer-title">Company</span>
+      <a class="link link-hover">About us</a>
+      <a class="link link-hover">Careers</a>
+      <a class="link link-hover">Press</a>
+      <a class="link link-hover">Blog</a>
+    </div>
+    <div>
+      <span class="footer-title">Legal</span>
+      <a class="link link-hover">Terms of use</a>
+      <a class="link link-hover">Privacy policy</a>
+    </div>
+  </footer>
+
+  <!-- Footer 3: Footer with Newsletter Signup -->
+  <footer class="footer p-10 bg-base-100 text-base-content rounded-lg shadow-lg">
+    <div>
+      <span class="footer-title">Subscribe to our newsletter</span>
+      <div class="form-control w-80 max-w-xs">
+        <label class="label">
+          <span class="label-text">Enter your email address</span>
+        </label>
+        <div class="relative">
+          <input type="email" placeholder="email@example.com" class="input input-bordered w-full pr-16" />
+          <button class="btn btn-primary absolute top-0 right-0 rounded-l-none">Subscribe</button>
+        </div>
+      </div>
+    </div>
+    <div>
+      <span class="footer-title">Company</span>
+      <a class="link link-hover">About us</a>
+      <a class="link link-hover">Careers</a>
+      <a class="link link-hover">Press</a>
+      <a class="link link-hover">Blog</a>
+    </div>
+    <div>
+      <span class="footer-title">Social</span>
+      <a class="link link-hover">Facebook</a>
+      <a class="link link-hover">Twitter</a>
+      <a class="link link-hover">GitHub</a>
+    </div>
+  </footer>
+
+  <!-- Bonus Footer: Social Icons + Copyright -->
+<footer class="footer footer-center p-6 bg-base-200 text-base-content rounded-lg shadow-lg">
+  <div>
+    <div class="grid grid-flow-col gap-4 text-xl">
+      <a href="#" aria-label="Facebook" class="hover:text-primary">
+        <svg xmlns="http://www.w3.org/2000/svg" class="fill-current w-6 h-6" viewBox="0 0 24 24">
+          <path d="M22 12a10 10 0 10-11.5 9.95v-7.05H8v-3h2.5V9.5a3.5 3.5 0 013.5-3.5h2v3h-2a1 1 0 00-1 1v2.45H17l-.5 3h-3v7.05A10 10 0 0022 12z" />
+        </svg>
+      </a>
+      <a href="#" aria-label="Twitter" class="hover:text-primary">
+        <svg xmlns="http://www.w3.org/2000/svg" class="fill-current w-6 h-6" viewBox="0 0 24 24">
+          <path d="M23 3a10.9 10.9 0 01-3.14.86 4.48 4.48 0 001.98-2.47 9.72 9.72 0 01-3.13 1.2 4.52 4.52 0 00-7.72 4.12A12.83 12.83 0 013 4.67 4.52 4.52 0 005.13 9.6a4.48 4.48 0 01-2.05-.57v.06a4.52 4.52 0 003.63 4.42 4.52 4.52 0 01-2.04.07 4.52 4.52 0 004.22 3.14A9 9 0 013 19.54a12.71 12.71 0 006.9 2" />
+        </svg>
+      </a>
+      <a href="#" aria-label="GitHub" class="hover:text-primary">
+        <svg xmlns="http://www.w3.org/2000/svg" class="fill-current w-6 h-6" viewBox="0 0 24 24">
+          <path d="M12 2C6.48 2 2 6.48 2 12a10 10 0 006.84 9.53c.5.1.68-.22.68-.48 0-.24-.01-1.04-.02-1.91-2.78.6-3.37-1.34-3.37-1.34a2.65 2.65 0 00-1.11-1.46c-.91-.62.07-.6.07-.6a2.1 2.1 0 011.53 1.03 2.13 2.13 0 002.9.83 2.13 2.13 0 01.63-1.34c-2.22-.25-4.55-1.11-4.55-4.95a3.88 3.88 0 011.03-2.7 3.6 3.6 0 01.1-2.66s.84-.27 2.75 1.02a9.5 9.5 0 015 0c1.9-1.29 2.74-1.02 2.74-1.02a3.6 3.6 0 01.1 2.66 3.9 3.9 0 011.03 2.7c0 3.85-2.34 4.7-4.57 4.95a2.39 2.39 0 01.68 1.85c0 1.33-.01 2.41-.01 2.74 0 .26.18.58.69.48A10 10 0 0022 12c0-5.52-4.48-10-10-10z" />
+        </svg>
+      </a>
+    </div>
+    <p class="mt-4 text-sm">© 2025 Hridoy UI. All rights reserved.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

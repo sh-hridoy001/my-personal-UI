@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hridoy UI - Grid Cards</title>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-base-200 p-6 space-y-20">
+
+<button id="theme-toggle" class="btn btn-circle btn-sm">
+  🌙
+</button>
+
+<script>
+  const btn = document.getElementById('theme-toggle');
+  const html = document.documentElement;
+
+  btn.addEventListener('click', () => {
+    if (html.getAttribute('data-theme') === 'dark') {
+      html.setAttribute('data-theme', 'light');
+      btn.textContent = '🌙';
+    } else {
+      html.setAttribute('data-theme', 'dark');
+      btn.textContent = '☀️';
+    }
+  });
+
+  // Init default theme
+  if (!html.getAttribute('data-theme')) {
+    html.setAttribute('data-theme', 'light');
+  }
+</script>
+
+
+  <!-- Card 1: Simple Product/Service Card -->
+  <section class="max-w-7xl mx-auto">
+    <h2 class="text-3xl font-bold mb-8 text-center">Simple Product Cards</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="card bg-base-100 shadow-xl rounded-lg">
+        <figure>
+          <img src="https://placeimg.com/400/225/tech" alt="Product 1" class="rounded-t-lg" />
+        </figure>
+        <div class="card-body">
+          <h3 class="card-title">Product One</h3>
+          <p>High quality and affordable product for your needs.</p>
+          <div class="card-actions justify-end">
+            <button class="btn btn-primary btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card bg-base-100 shadow-xl rounded-lg">
+        <figure>
+          <img src="https://placeimg.com/400/225/nature" alt="Product 2" class="rounded-t-lg" />
+        </figure>
+        <div class="card-body">
+          <h3 class="card-title">Product Two</h3>
+          <p>Eco-friendly and sustainable design you can trust.</p>
+          <div class="card-actions justify-end">
+            <button class="btn btn-primary btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card bg-base-100 shadow-xl rounded-lg">
+        <figure>
+          <img src="https://placeimg.com/400/225/arch" alt="Product 3" class="rounded-t-lg" />
+        </figure>
+        <div class="card-body">
+          <h3 class="card-title">Product Three</h3>
+          <p>Modern architecture inspired product with style.</p>
+          <div class="card-actions justify-end">
+            <button class="btn btn-primary btn-sm">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Card 2: Image + Text Card with Overlay Button -->
+  <section class="max-w-7xl mx-auto">
+    <h2 class="text-3xl font-bold mb-8 text-center">Image + Text Cards</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="relative rounded-lg overflow-hidden shadow-lg group cursor-pointer">
+        <img src="https://placeimg.com/400/300/tech" alt="Tech" class="w-full h-60 object-cover transition-transform duration-300 group-hover:scale-105" />
+        <div class="absolute inset-0 bg-black bg-opacity-40 flex flex-col justify-end p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <h3 class="text-white text-xl font-semibold mb-2">Technology Insights</h3>
+          <button class="btn btn-primary btn-sm self-start">Read More</button>
+        </div>
+      </div>
+
+      <div class="relative rounded-lg overflow-hidden shadow-lg group cursor-pointer">
+        <img src="https://placeimg.com/400/300/nature" alt="Nature" class="w-full h-60 object-cover transition-transform duration-300 group-hover:scale-105" />
+        <div class="absolute inset-0 bg-black bg-opacity-40 flex flex-col justify-end p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <h3 class="text-white text-xl font-semibold mb-2">Nature Wonders</h3>
+          <button class="btn btn-primary btn-sm self-start">Read More</button>
+        </div>
+      </div>
+
+      <div class="relative rounded-lg overflow-hidden shadow-lg group cursor-pointer">
+        <img src="https://placeimg.com/400/300/arch" alt="Architecture" class="w-full h-60 object-cover transition-transform duration-300 group-hover:scale-105" />
+        <div class="absolute inset-0 bg-black bg-opacity-40 flex flex-col justify-end p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <h3 class="text-white text-xl font-semibold mb-2">Modern Architecture</h3>
+          <button class="btn btn-primary btn-sm self-start">Read More</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Card 3: Blog Post Style Card with Meta Info -->
+  <section class="max-w-7xl mx-auto">
+    <h2 class="text-3xl font-bold mb-8 text-center">Blog Post Cards</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="card bg-base-100 shadow-xl rounded-lg">
+        <div class="card-body">
+          <h3 class="card-title text-xl font-bold">How to Build Responsive UI</h3>
+          <p>Learn the best practices for creating responsive web designs with Tailwind CSS and DaisyUI.</p>
+          <div class="text-sm text-gray-500 mt-2">By Hridoy on Aug 9, 2025</div>
+          <div class="card-actions justify-end mt-4">
+            <button class="btn btn-secondary btn-sm">Read More</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card bg-base-100 shadow-xl rounded-lg">
+        <div class="card-body">
+          <h3 class="card-title text-xl font-bold">Design Tips for Beginners</h3>
+          <p>Discover essential UI design tips to improve your web projects effectively.</p>
+          <div class="text-sm text-gray-500 mt-2">By Hridoy on Aug 1, 2025</div>
+          <div class="card-actions justify-end mt-4">
+            <button class="btn btn-secondary btn-sm">Read More</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card bg-base-100 shadow-xl rounded-lg">
+        <div class="card-body">
+          <h3 class="card-title text-xl font-bold">Getting Started with DaisyUI</h3>
+          <p>An introductory guide on using DaisyUI components for fast UI development.</p>
+          <div class="text-sm text-gray-500 mt-2">By Hridoy on Jul 25, 2025</div>
+          <div class="card-actions justify-end mt-4">
+            <button class="btn btn-secondary btn-sm">Read More</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Buttons Grid with Dark Mode & DaisyUI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- DaisyUI CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/daisyui@3.39.1/dist/full.js"></script>
+  <script>
+    // Enable dark mode class strategy for Tailwind
+    tailwind.config = {
+      darkMode: 'class',
+      plugins: [daisyui],
+      daisyui: {
+        themes: ["light", "dark"],
+      }
+    }
+  </script>
+  <style>
+    .button-card {
+      @apply bg-base-100 rounded-lg p-6 shadow-md flex flex-col gap-4 items-center transition-colors duration-300;
+    }
+    .copy-btn {
+      @apply btn btn-xs btn-primary;
+    }
+    /* Custom animations or extra styling can go here */
+    .btn-slide-underline {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-slide-underline::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: -100%;
+      width: 100%;
+      height: 2px;
+      background-color: #22c55e;
+      transition: left 0.3s ease;
+    }
+    .btn-slide-underline:hover::after {
+      left: 0;
+    }
+    .btn-bg-expand {
+      position: relative;
+      overflow: hidden;
+      border: 2px solid #fbbf24;
+      transition: color 0.3s ease;
+    }
+    .btn-bg-expand::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 100%;
+      background-color: #fbbf24;
+      transform: translate(-50%, -50%);
+      transition: width 0.3s ease;
+      border-radius: 0.375rem;
+      z-index: -1;
+    }
+    .btn-bg-expand:hover::before {
+      width: 110%;
+    }
+    .btn-bg-expand:hover {
+      color: black;
+    }
+    .btn-icon-rotate svg {
+      transition: transform 0.4s ease;
+    }
+    .btn-icon-rotate:hover svg {
+      transform: rotate(360deg);
+    }
+    .btn-pulse-scale:hover {
+      animation: pulseScale 0.6s ease forwards;
+    }
+    @keyframes pulseScale {
+      0% {transform: scale(1);}
+      50% {transform: scale(1.1);}
+      100% {transform: scale(1);}
+    }
+  </style>
+</head>
+<body class="bg-base-200 text-base-content min-h-screen p-8 transition-colors duration-300">
+
+  <div class="flex justify-center mb-8">
+    <button id="toggleDark" class="btn btn-primary">Toggle Dark Mode</button>
+  </div>
+
+  <h1 class="text-4xl font-bold mb-10 text-center">Buttons Grid with Dark Mode & DaisyUI</h1>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
+
+    <div class="button-card">
+      <button class="btn btn-slide-underline text-lg font-semibold btn-ghost">Slide Underline</button>
+      <button class="copy-btn" data-code='<button class="btn btn-slide-underline text-lg font-semibold btn-ghost">Slide Underline</button>'>Copy Code</button>
+    </div>
+
+    <div class="button-card">
+      <button class="btn btn-bg-expand text-lg font-semibold btn-outline rounded-md">Background Expand</button>
+      <button class="copy-btn" data-code='<button class="btn btn-bg-expand text-lg font-semibold btn-outline rounded-md">Background Expand</button>'>Copy Code</button>
+    </div>
+
+    <div class="button-card">
+      <button class="btn btn-icon-rotate btn-outline text-lg font-semibold flex items-center gap-2">
+        Rotate Icon
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 inline-block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7" />
+        </svg>
+      </button>
+      <button class="copy-btn" data-code='&lt;button class="btn btn-icon-rotate btn-outline text-lg font-semibold flex items-center gap-2"&gt;
+  Rotate Icon
+  &lt;svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 inline-block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"&gt;
+    &lt;path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7" /&gt;
+  &lt;/svg&gt;
+&lt;/button&gt;'>Copy Code</button>
+    </div>
+
+    <div class="button-card">
+      <button class="btn btn-pulse-scale btn-error text-lg">Pulse Scale</button>
+      <button class="copy-btn" data-code='<button class="btn btn-pulse-scale btn-error text-lg">Pulse Scale</button>'>Copy Code</button>
+    </div>
+
+    <div class="button-card">
+      <button class="btn btn-gradient-text btn-primary text-lg font-bold">Gradient Fill</button>
+      <button class="copy-btn" data-code='<button class="btn btn-gradient-text btn-primary text-lg font-bold">Gradient Fill</button>'>Copy Code</button>
+    </div>
+
+    <!-- Add more buttons similarly -->
+
+  </div>
+
+  <script>
+    // Dark mode toggle
+    const toggleBtn = document.getElementById('toggleDark');
+    toggleBtn.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    // Copy code functionality
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const code = btn.getAttribute('data-code');
+        navigator.clipboard.writeText(code).then(() => {
+          btn.textContent = 'Copied!';
+          setTimeout(() => btn.textContent = 'Copy Code', 1500);
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
