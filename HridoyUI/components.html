@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hridoy UI</title>
+
+  <!-- Tailwind CSS + DaisyUI CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-base-100">
+
+  <!-- Navbar -->
+  <header class="shadow-md">
+    <div class="navbar bg-base-100 container mx-auto">
+      <div class="flex-1">
+        <a class="btn btn-ghost normal-case text-xl font-bold">Hridoy UI</a>
+      </div>
+      <div class="flex-none gap-2">
+        <ul class="menu menu-horizontal px-1 hidden md:flex">
+          <li><a>Home</a></li>
+          <li><a href="components.html">Components</a></li>
+          <li><a>Docs</a></li>
+          <li><a>Contact</a></li>
+        </ul>
+        <!-- Theme Toggle -->
+        <label class="swap swap-rotate">
+          <input type="checkbox" class="theme-controller" value="dark"/>
+          <!-- sun icon -->
+          <svg class="swap-off fill-current w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5.64 17.657l-1.414 1.414-1.415-1.414 1.415-1.415 1.414 1.415zM12 4a1 1 0 100-2 1 1 0 000 2zm6.364 1.343l1.415-1.415-1.415-1.414-1.414 1.414 1.414 1.415zM21 13h2v-2h-2v2zm-9 9a1 1 0 100-2 1 1 0 000 2zm-9-9H1v-2h2v2zm15.364 4.657l1.414 1.415-1.414 1.414-1.415-1.414 1.415-1.415zM12 6a6 6 0 100 12A6 6 0 0012 6z"/></svg>
+          <!-- moon icon -->
+          <svg class="swap-on fill-current w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21.64 13.64a9 9 0 01-11.31-11.31 1 1 0 00-1.52-1.11A10.992 10.992 0 1012 23a10.992 10.992 0 009.28-5.19 1 1 0 00-1.64-1.17z"/></svg>
+        </label>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- Footer -->
+  <footer class="footer p-10 bg-base-300 text-base-content">
+    <div>
+      <span class="footer-title">Hridoy UI</span>
+      <a class="link link-hover">About</a>
+      <a class="link link-hover">Docs</a>
+      <a class="link link-hover">Contact</a>
+    </div>
+    <div>
+      <span class="footer-title">Social</span>
+      <a class="link link-hover">Facebook</a>
+      <a class="link link-hover">Twitter</a>
+      <a class="link link-hover">GitHub</a>
+    </div>
+    <div>
+      <span class="footer-title">Legal</span>
+      <a class="link link-hover">Terms of use</a>
+      <a class="link link-hover">Privacy policy</a>
+    </div>
+  </footer>
+
+</body>
+</html>
