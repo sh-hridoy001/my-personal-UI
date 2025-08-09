@@ -1,17 +1,16 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hridoy UI</title>
-
-  <!-- Tailwind CSS + DaisyUI CDN -->
-  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
+  <title>Components</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.6.0/dist/full.min.css" rel="stylesheet" type="text/css" />
+  <script src="https://unpkg.com/clipboard@2/dist/clipboard.min.js"></script>
 </head>
-<body class="bg-base-100">
+<body class="bg-base-100 text-base-content">
 
-  <!-- Navbar -->
+  <!-- Header -->
   <header class="shadow-md">
     <div class="navbar bg-base-100 container mx-auto">
       <div class="flex-1">
@@ -19,14 +18,14 @@
       </div>
       <div class="flex-none gap-2">
         <ul class="menu menu-horizontal px-1 hidden md:flex">
-          <li><a>Home</a></li>
+          <li><a href="index.html">Home</a></li>
           <li><a href="components.html">Components</a></li>
           <li><a>Docs</a></li>
           <li><a>Contact</a></li>
         </ul>
         <!-- Theme Toggle -->
         <label class="swap swap-rotate">
-          <input type="checkbox" class="theme-controller" value="dark"/>
+          <input id="themeToggle" type="checkbox"/>
           <!-- sun icon -->
           <svg class="swap-off fill-current w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5.64 17.657l-1.414 1.414-1.415-1.414 1.415-1.415 1.414 1.415zM12 4a1 1 0 100-2 1 1 0 000 2zm6.364 1.343l1.415-1.415-1.415-1.414-1.414 1.414 1.414 1.415zM21 13h2v-2h-2v2zm-9 9a1 1 0 100-2 1 1 0 000 2zm-9-9H1v-2h2v2zm15.364 4.657l1.414 1.415-1.414 1.414-1.415-1.414 1.415-1.415zM12 6a6 6 0 100 12A6 6 0 0012 6z"/></svg>
           <!-- moon icon -->
@@ -35,11 +34,298 @@
       </div>
     </div>
   </header>
+<main class="container mx-auto">
 
+        <!-- Search Bar -->
+        <div class="max-w-6xl mx-auto p-4">
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search components..."
+            class="w-full p-3 border rounded-lg bg-base-200 border-base-300"
+          />
+        </div>
+
+
+    <!--,,,,,,,,,,,,,,,,,,,,,,,,, Header Component ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,-->    
+      <section>
+
+        <!--Component  ,,,,,,,,,-->
+        <div class="bg-base-100 py-12 text-center">
+          <h3 class="text-5xl text-gray-700 font-bold">Here are all Header</h3>
+          <p class="py-4  font-semibold">If you wanna copy the header code, please massage Hridoy Bhai!</p>
+        </div>
+        <!-- ,,,massage ,,,,,,,,,-->
+        <div class="bg-base-100 py-12 text-center">
+          <h3 class="text-2xl text-gray-700 font-bold"> Header One</h3>
+        </div>
+
+        <!-- Header 1: Simple Navbar + Mobile Sidebar -->
+        <div class="">
+          <input type="checkbox" id="drawer-toggle-1" class="drawer-toggle" />
+          <div class="drawer drawer-mobile">
+            <div class="drawer-content">
+              <header class="navbar bg-base-100 shadow rounded-lg">
+                <div class="flex-none lg:hidden">
+                  <label for="drawer-toggle-1" class="btn btn-square btn-ghost">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="inline-block w-6 h-6 stroke-current" fill="none" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                  </label>
+                </div>
+                <div class="flex-1">
+                  <a class="btn btn-ghost normal-case text-xl font-bold">Hridoy UI</a>
+                </div>
+                <div class="flex-none hidden lg:flex">
+                  <ul class="menu menu-horizontal px-1">
+                    <li><a>Home</a></li>
+                    <li><a>About</a></li>
+                    <li><a>Services</a></li>
+                    <li><a>Contact</a></li>
+                  </ul>
+                </div>
+              </header>
+              <main class="p-4">
+                <!-- Page content here -->
+              </main>
+            </div> 
+            <div class="drawer-side">
+              <label for="drawer-toggle-1" class="drawer-overlay"></label> 
+              <ul class="menu p-4 w-64 bg-base-100 text-base-content">
+                <li><a>Home</a></li>
+                <li><a>About</a></li>
+                <li><a>Services</a></li>
+                <li><a>Contact</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- ,,,massage ,,,,,,,,,-->
+        <div class="bg-base-100 py-12 text-center">
+          <h3 class="text-2xl text-gray-700 font-bold"> Header Two</h3>
+        </div>
+
+        <!-- Header 2: Navbar + Search + Mobile Sidebar -->
+        <div>
+          <input type="checkbox" id="drawer-toggle-2" class="drawer-toggle" />
+          <div class="drawer drawer-mobile">
+            <div class="drawer-content">
+              <header class="navbar bg-base-100 shadow rounded-lg">
+                <div class="flex-none lg:hidden">
+                  <label for="drawer-toggle-2" class="btn btn-square btn-ghost">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="inline-block w-6 h-6 stroke-current" fill="none" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                  </label>
+                </div>
+                <div class="flex-1">
+                  <a class="btn btn-ghost normal-case text-xl font-bold">Hridoy UI</a>
+                </div>
+                <div class="flex-none gap-2">
+                  <div class="form-control hidden md:block">
+                    <input type="text" placeholder="Search" class="input input-bordered w-24 md:w-auto" />
+                  </div>
+                  <button class="btn btn-primary">Login</button>
+                </div>
+              </header>
+              <main class="p-4">
+                <!-- Page content here -->
+              </main>
+            </div>
+            <div class="drawer-side">
+              <label for="drawer-toggle-2" class="drawer-overlay"></label>
+              <ul class="menu p-4 w-64 bg-base-100 text-base-content">
+                <li><a>Home</a></li>
+                <li><a>About</a></li>
+                <li><a>Services</a></li>
+                <li><a>Contact</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <!-- ,,,massage ,,,,,,,,,-->
+        <div class="bg-base-100 py-12 text-center">
+          <h3 class="text-2xl text-gray-700 font-bold"> Header Three</h3>
+        </div>
+
+        <!-- Header 3: Dropdown Navbar -->
+        <header class="navbar bg-base-100 shadow-md rounded-lg">
+          <div class="navbar-start">
+            <div class="dropdown">
+              <label tabindex="0" class="btn btn-ghost lg:hidden">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+              </label>
+              <ul tabindex="0" class="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-52">
+                <li><a>Home</a></li>
+                <li><a>About</a></li>
+                <li><a>Blog</a></li>
+                <li><a>Contact</a></li>
+              </ul>
+            </div>
+            <a class="btn btn-ghost normal-case text-xl font-bold">Hridoy UI</a>
+          </div>
+          <div class="navbar-center hidden lg:flex">
+            <ul class="menu menu-horizontal px-1">
+              <li><a>Home</a></li>
+              <li><a>About</a></li>
+              <li><a>Blog</a></li>
+              <li><a>Contact</a></li>
+            </ul>
+          </div>
+          <div class="navbar-end">
+            <button class="btn btn-secondary">Sign Up</button>
+          </div>
+        </header>
+
+        <!-- ,,,massage ,,,,,,,,,-->
+        <div class="bg-base-100 py-12 text-center">
+          <h3 class="text-2xl text-gray-700 font-bold"> Header Four</h3>
+        </div>
+
+        <!-- Header 4: Modern Centered Logo Navbar -->
+        <header class="navbar bg-base-100 shadow rounded-lg">
+          <div class="flex-1 hidden lg:flex justify-start">
+            <ul class="menu menu-horizontal px-1">
+              <li><a>Home</a></li>
+              <li><a>About</a></li>
+            </ul>
+          </div>
+          <div class="flex-none mx-auto">
+            <a class="btn btn-ghost normal-case text-2xl font-extrabold">Hridoy UI</a>
+          </div>
+          <div class="flex-1 hidden lg:flex justify-end">
+            <ul class="menu menu-horizontal px-1">
+              <li><a>Blog</a></li>
+              <li><a>Contact</a></li>
+            </ul>
+          </div>
+          <div class="flex-none lg:hidden">
+            <button class="btn btn-square btn-ghost">
+              <svg xmlns="http://www.w3.org/2000/svg" class="inline-block w-6 h-6 stroke-current" fill="none" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+              </svg>
+            </button>
+          </div>
+        </header>
+      </section>
+
+    <!--,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Hero Component,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,-->
+      <section class="space-y-12">
+        <div class="bg-base-100 py-12 text-center">
+          <h3 class="text-5xl text-gray-700 font-bold">Here are all Header</h3>
+          <p class="py-4  font-semibold">If you wanna copy the header code, please massage Hridoy Bhai!</p>
+        </div>
+      
+
+        <!-- Hero 1: Centered Text Hero -->
+        <section class="hero min-h-[60vh] bg-base-300 rounded-lg shadow-lg">
+          <div class="hero-content text-center">
+            <div class="max-w-lg">
+              <h1 class="text-5xl font-bold mb-5">Welcome to Hridoy UI</h1>
+              <p class="mb-5 text-lg">Build stunning UIs with ready-to-use components powered by TailwindCSS & DaisyUI.</p>
+              <button class="btn btn-primary">Get Started</button>
+            </div>
+          </div>
+        </section>
+
+
+
+        <!-- Hero 2: Image + Text Split Hero -->
+        <section class="hero min-h-[60vh] bg-base-3 00 rounded-lg shadow-lg">
+          <div class="hero-content flex-col lg:flex-row">
+            <img src="https://placeimg.com/400/300/tech" alt="Tech Image" class="max-w-sm rounded-lg shadow-2xl" />
+            <div class="lg:ml-10">
+              <h1 class="text-4xl font-bold mb-4">Build with Confidence</h1>
+              <p class="mb-5 max-w-md">Our components are carefully designed to be fully responsive and easy to customize for any project.</p>
+              <button class="btn btn-secondary">Learn More</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Hero 3: Background Image Hero -->
+        <section
+          class="hero min-h-[60vh] rounded-lg shadow-lg"
+          style="background-image: url('https://placeimg.com/1000/600/nature'); background-size: cover;"
+        >
+          <div class="hero-overlay bg-opacity-60 rounded-lg"></div>
+          <div class="hero-content text-center text-neutral-content">
+            <div class="max-w-2xl">
+              <h1 class="mb-5 text-5xl font-bold">Experience the Beauty of Simple Design</h1>
+              <p class="mb-5 text-lg">Elevate your projects with clean, elegant and modern UI components.</p>
+              <button class="btn btn-primary">Explore Now</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- smart fortfolio about section oita,,,,,,,,,,-->
+        <section id="about" class="py-16 px-6 bg-base-300 rounded-md ">
+          <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12">
+            
+            <!-- Profile Image -->
+            <div class="flex-1">
+              <img src="/assets/image/mypic.jpg" alt="Sazzad Hossain Hridoy" class="rounded-2xl w-72 h-72 mx-auto shadow-lg object-cover">
+            </div>
+
+            <!-- About Text -->
+            <div class="flex-1 text-center md:text-left">
+              <h2 class="text-3xl font-bold text-primary mb-4">👨‍💻 About Me</h2>
+              <p class="text-gray-700 text-lg mb-4">
+                I'm <span class="font-semibold">Sazzad Hossain Hridoy</span>, a passionate front-end developer who loves turning creative ideas into beautiful websites.
+                I work mainly with <span class="font-semibold">HTML, Tailwind CSS, and JavaScript</span> to build fast, responsive, and user-friendly designs.
+              </p>
+              <p class="text-gray-600">
+                Currently, I’m studying Computer Science and focusing on Web Development. I enjoy learning new tools and building smart, modern web experiences.
+              </p>
+            </div>
+            
+          </div>
+        </section>
+
+      </section>
+
+
+
+    <!--,,,,,,,,,,,,,,,,,,,,Button component ,,,,,,,,,-->
+      <section>
+        <div class="bg-base-100 py-12 text-center">
+          <h3 class="text-5xl text-gray-700 font-bold">This is Button section .</h3>
+        </div>
+
+
+        <!-- Button grid Grid -->
+        <div id="componentGrid" class="max-w-6xl mx-auto grid gap-6 p-4 sm:grid-cols-2 lg:grid-cols-3 ">
+          
+          <!-- Example Component -->
+          <div class="bg-base-100 rounded-xl shadow-lg p-6 space-x-5" data-name="Gradient Button">
+            <button class="px-4 py-2 rounded-lg text-white font-semibold bg-gradient-to-r from-purple-500 to-pink-500 hover:opacity-90 transition">
+              Gradient Button
+            </button>
+            <button class="mt-4 text-sm text-blue-500 copy-btn" data-clipboard-text='<button class="px-4 py-2 rounded-lg text-white font-semibold bg-gradient-to-r from-purple-500 to-pink-500 hover:opacity-90 transition">Gradient Button</button>'>
+              Copy Code
+            </button>
+          </div>
+
+          <!-- Another Component -->
+          <div class="bg-base-100 rounded-xl shadow-lg p-6 space-x-5" data-name="Outline Button">
+            <button class="px-4 py-2 rounded-lg border border-blue-500 text-blue-500 hover:bg-blue-500 hover:text-white transition">
+              Outline Button
+            </button>
+            <button class="mt-4 text-sm text-blue-500 copy-btn " data-clipboard-text='<button class="px-4 py-2 rounded-lg border border-blue-500 text-blue-500 hover:bg-blue-500 hover:text-white transition">Outline Button</button>'>
+              Copy Code
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+</main>
 
   <!-- Footer -->
-  <footer class="footer p-10 bg-base-300 text-base-content">
-    <div>
+  <footer class="footer p-10 bg-base-300 text-base-content ">
+    <div class="lg:ml-20">
       <span class="footer-title">Hridoy UI</span>
       <a class="link link-hover">About</a>
       <a class="link link-hover">Docs</a>
@@ -57,6 +343,43 @@
       <a class="link link-hover">Privacy policy</a>
     </div>
   </footer>
+
+  
+  <script>
+    // Search filter
+    document.getElementById("searchInput").addEventListener("input", function() {
+      const query = this.value.toLowerCase();
+      document.querySelectorAll("#componentGrid > div").forEach(card => {
+        const name = card.getAttribute("data-name").toLowerCase();
+        card.style.display = name.includes(query) ? "block" : "none";
+      });
+    });
+
+    // Clipboard copy
+    new ClipboardJS('.copy-btn').on('success', function(e) {
+      e.trigger.textContent = "Copied!";
+      setTimeout(() => e.trigger.textContent = "Copy Code", 1500);
+    });
+
+    // Theme toggle functionality
+    const themeToggle = document.getElementById("themeToggle");
+    const htmlTag = document.documentElement;
+
+    // Initial load check
+    if (htmlTag.getAttribute("data-theme") === "light") {
+      themeToggle.checked = false;
+    } else {
+      themeToggle.checked = true;
+    }
+
+    themeToggle.addEventListener("change", () => {
+      if (themeToggle.checked) {
+        htmlTag.setAttribute("data-theme", "dark");
+      } else {
+        htmlTag.setAttribute("data-theme", "light");
+      }
+    });
+  </script>
 
 </body>
 </html>

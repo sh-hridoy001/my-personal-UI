@@ -19,7 +19,7 @@
       </div>
       <div class="flex-none gap-2">
         <ul class="menu menu-horizontal px-1 hidden md:flex">
-          <li><a>Home</a></li>
+          <li><a href="index.html">Home</a></li>
           <li><a href="components.html">Components</a></li>
           <li><a>Docs</a></li>
           <li><a>Contact</a></li>
@@ -128,5 +128,44 @@
     </div>
   </footer>
 
+
+
+
+  <!-- javascript  -->
+     <script>
+    // Search filter
+    document.getElementById("searchInput").addEventListener("input", function() {
+      const query = this.value.toLowerCase();
+      document.querySelectorAll("#componentGrid > div").forEach(card => {
+        const name = card.getAttribute("data-name").toLowerCase();
+        card.style.display = name.includes(query) ? "block" : "none";
+      });
+    });
+
+    // Clipboard copy
+    new ClipboardJS('.copy-btn').on('success', function(e) {
+      e.trigger.textContent = "Copied!";
+      setTimeout(() => e.trigger.textContent = "Copy Code", 1500);
+    });
+
+    // Theme toggle functionality
+    const themeToggle = document.getElementById("themeToggle");
+    const htmlTag = document.documentElement;
+
+    // Initial load check
+    if (htmlTag.getAttribute("data-theme") === "light") {
+      themeToggle.checked = false;
+    } else {
+      themeToggle.checked = true;
+    }
+
+    themeToggle.addEventListener("change", () => {
+      if (themeToggle.checked) {
+        htmlTag.setAttribute("data-theme", "dark");
+      } else {
+        htmlTag.setAttribute("data-theme", "light");
+      }
+    });
+  </script>
 </body>
 </html>
